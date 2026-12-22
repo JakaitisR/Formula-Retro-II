@@ -15,6 +15,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#0000 58%,#0007 100%)}
 #flash{position:fixed;inset:0;pointer-events:none;background:#d9200f;opacity:0}
+@media (display-mode:standalone),(display-mode:fullscreen){html{min-height:calc(100% + env(safe-area-inset-top,0px))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="game" aria-label="Lenktynių trasa"></canvas><div id="vig"></div><div id="flash"></div>
@@ -399,11 +400,11 @@ function hud(){setT('score',fmt(S.score));setT('combo',S.combo>1?`×${S.combo}`:
 function engine(){if(!AC)return;const on=S.st==='run',v=S.v,gears=[0,16,26,36,47,58,69,81,200],i=clamp(gears.findIndex(g=>v<g)-1,0,7),q=clamp((v-gears[i])/((gears[i+1]>150?35:gears[i+1]-gears[i])),0,1),f=lerp(105,205,q)*(i<2?.8:1)*(S.nosOn?1.12:1),t=AC.currentTime;
   for(const[o,k]of A.o)o.frequency.setTargetAtTime(f*k,t,.05);A.f.frequency.setTargetAtTime(500+q*1500+(S.nosOn?900:0),t,.08);A.g.gain.setTargetAtTime(on?.11:0,t,.08);A.wg.gain.setTargetAtTime(on?v/90*.09+S.rainK*.06:0,t,.1)}
 function size(){W=innerWidth;H=innerHeight;renderer.setPixelRatio(PR);renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()}
-function quality(){const d=devicePixelRatio||1;PR=P.qual==='low'?Math.min(d,1):P.qual==='high'?Math.min(d,2.5):Math.min(d,1.75);const sh=P.qual!=='low';if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}size()}
-let last=0,fA=0,fN=0;
+function quality(){qPrev=0;qOff=false;const d=devicePixelRatio||1;PR=P.qual==='low'?Math.min(d,1):P.qual==='high'?Math.min(d,2.5):Math.min(d,2);const sh=P.qual!=='low';if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}size()}
+let last=0,fA=0,fN=0,qPrev=0,qPR=1,qOff=false;
 function draw(dt,snap){place(dt,snap);sky.position.copy(camera.position);camera.updateProjectionMatrix();renderer.render(scene,camera)}
 function frame(now){requestAnimationFrame(frame);if(window.__hold)return;const raw=(now-last)/1000;last=now;const dt=clamp(raw,0,.05);if(S.st==='pause')return;step(dt);if(S.st==='run')hud();engine();draw(dt);
-  if(P.qual==='auto'&&raw<.25){fA+=raw;if(++fN===70){const a=fA/fN;if(a>1/42&&PR>.8){PR=Math.max(.8,PR*.84);size()}fA=fN=0}}}
+  if(P.qual==='auto'&&raw<.25&&!qOff){fA+=raw;if(++fN===60){const a=fA/fN;if(qPrev&&a>qPrev*.9){PR=qPR;qOff=true;size()}else if(a>1/26&&PR>1){qPrev=a;qPR=PR;PR=Math.max(1,PR*.8);size()}else qPrev=0;fA=fN=0}}}
 
 // ---------- Sąsaja ----------
 const SH=['menu','options','paused','over'];let backTo='menu';
