@@ -1,4 +1,4 @@
-FORMULA RETRO II | v2.0.2
+FORMULA RETRO II | v2.1
 
 PALEIDIMAS
 - Įkelk visą aplanko turinį į GitHub Pages (Settings > Pages) arba kitą HTTPS svetainę ir atidaryk adresą telefone.
@@ -19,6 +19,7 @@ KUR KĄ KEISTI (index.html)
 - STAGES - etapų spalvos ir šviesa; BASE ir vRef - greitis; LIV - bolidų spalvos; boards - reklaminiai skydai.
 
 VERSIJŲ ISTORIJA
+v2.1 (2026-12-23) Iliustruotos taisyklės "Kaip žaisti" ir patarimai žaidžiant. Pakeistas tik index.html (ir šis failas).
 v2.0.2 (2026-12-23) Pakeistas tik index.html (ir šis failas). Ryškesnis vaizdas, taisytas tuščias ruožas ekrano apačioje.
 v2.0.1 (2026-12-22) Visi failai viename aplanke, kad būtų galima įkelti iš telefono.
 v2.0 (2026-12-22) Nauja 3D versija. Iš CLASSIC paimta: trys juostos, Game A/B, trys gyvybės, slalomas.

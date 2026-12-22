@@ -46,7 +46,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 <div id="hud" hidden>
   <div class="top"><div><div id="score">0</div><div id="combo"></div></div><div id="mid"><div id="lives"></div><div id="clock"></div></div><button id="pause" aria-label="Pauzė"></button></div>
   <div id="prog"><i></i></div><div id="stage"></div>
-  <div id="msg" role="status"></div>
+  <div id="msg" role="status"></div><div id="tip" role="status"></div>
   <div id="low"><div class="arr" id="al"><svg viewBox="0 0 24 24"><path d="M17 2v20L3 12z"/></svg></div>
   <button id="nos" aria-label="Nitro"><div><span id="kmh">0</span> <span>km/h</span></div><span id="bar"><i></i><b>NITRO</b></span></button>
   <div class="arr" id="ar"><svg viewBox="0 0 24 24"><path d="M7 2v20l14-10z"/></svg></div></div>
@@ -66,13 +66,18 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 @media (min-width:700px),(orientation:landscape){.sheet{right:auto;top:0;bottom:0;max-height:none;width:min(390px,48vw);justify-content:center;padding-top:calc(var(--t) + 16px);padding-left:max(24px,var(--l))}}
 @media (max-height:480px){.sheet{gap:8px;justify-content:flex-start}.sheet h1{font-size:34px}.go,.alt{min-height:46px}.seg button{min-height:40px}#menu p{display:none}#score{font-size:32px}#msg{top:18%}.arr{width:74px;height:74px}#nos{margin-left:auto;margin-right:6px}#kmh{font-size:34px}}
 </style>
+<style>#help h3{margin:4px 0 -4px;font-size:23px;font-weight:800;line-height:1.1}#help ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}#help li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;font-size:17px;line-height:1.25;font-weight:500;color:var(--soft)}#help li b{display:block;color:#fff;font-size:20px;font-weight:800}#help li svg{width:64px;height:64px;background:#2a3037;border-radius:12px;padding:4px}#help ul:last-of-type{margin-bottom:14px}#help .go{position:sticky;bottom:0;flex:none;box-shadow:0 0 0 22px #14171b}
+@media (min-width:700px),(orientation:landscape){#help{justify-content:flex-start}}
+#tip{position:absolute;left:calc(var(--l) + 14px);right:calc(var(--r) + 14px);top:calc(var(--t) + 120px);max-width:400px;background:#14171bf0;border:2px solid #fff;border-radius:12px;padding:8px 13px;font-size:18px;line-height:1.2;font-weight:500;text-shadow:none;opacity:0;transition:opacity .25s}#tip.on{opacity:1}#tip b{display:block;font-weight:800;font-size:20px;color:#ffd84a}#msg{top:31%}
+@media (max-height:480px){#tip{max-width:270px;top:calc(var(--t) + 88px)}#msg{top:18%}}</style>
+<section class="sheet" id="help" hidden><h2>Kaip žaisti</h2><h3>Valdymas</h3><ul><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l14 56H8z" fill="#4a4d52"/><path d="M29 6l-3 52M35 6l3 52" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 6"/><g transform="translate(32 46) scale(0.9)"><path d="M-3-13h6l2 10 1 12h-12l1-12z" fill="#e2301c"/><path d="M-10-11h20v3h-20zM-10 9h20v4h-20z" fill="#e2301c"/><path d="M-11-7h4v7h-4zM7-7h4v7H7zM-12 1h5v8h-5zM7 1h5v8H7z" fill="#0b0d10"/></g><path d="M14 34l-9 8 9 8zM50 34l9 8-9 8z" fill="#fff"/></svg><div><b>Keisk juostą</b>Bakstelėk kairę arba dešinę ekrano pusę. Vienas bakstelėjimas – viena juosta. Greitį bolidas didina pats.</div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 24) scale(1.3)"><path d="M-3-13h6l2 10 1 12h-12l1-12z" fill="#e2301c"/><path d="M-10-11h20v3h-20zM-10 9h20v4h-20z" fill="#e2301c"/><path d="M-11-7h4v7h-4zM7-7h4v7H7zM-12 1h5v8h-5zM7 1h5v8H7z" fill="#0b0d10"/></g><path d="M26 42l3 18 3-18zM33 42l3 18 3-18z" fill="#4cc3ff"/></svg><div><b>Nitro</b>Spausk NITRO, kai juosta pakankamai pilna. Važiuosi greičiau, o taškai dvigubėja.</div></li></ul><h3>Tikslas</h3><ul><li><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#fff"><path d="M8 26h13q5 0 5 6t-5 6H8zM30 26h13q5 0 5 6t-5 6H30z"/></g><path d="M52 26h4q5 0 5 6t-5 6h-4z" fill="#ffffff55"/></svg><div><b>Game A – ištvermė</b>Turi 3 gyvybes. Važiuok kuo toliau. Žalias kryžius trasoje grąžina gyvybę.</div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="20" fill="none" stroke="#fff" stroke-width="4"/><path d="M27 6h10M32 6v8M32 35V23M32 35l8 5" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><div><b>Game B – prieš laiką</b>Laikas senka, o kas 2 km kontrolinis punktas jo prideda. Avarija atima 3 sekundes.</div></li></ul><h3>Kaip surinkti daug taškų</h3><ul><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l14 56H8z" fill="#4a4d52"/><path d="M29 6l-3 52M35 6l3 52" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 6"/><g transform="translate(38 20) scale(0.75)"><path d="M-3-13h6l2 10 1 12h-12l1-12z" fill="#3f86d8"/><path d="M-10-11h20v3h-20zM-10 9h20v4h-20z" fill="#3f86d8"/><path d="M-11-7h4v7h-4zM7-7h4v7H7zM-12 1h5v8h-5zM7 1h5v8H7z" fill="#0b0d10"/></g><g transform="translate(27 42) scale(0.85)"><path d="M-3-13h6l2 10 1 12h-12l1-12z" fill="#e2301c"/><path d="M-10-11h20v3h-20zM-10 9h20v4h-20z" fill="#e2301c"/><path d="M-11-7h4v7h-4zM7-7h4v7H7zM-12 1h5v8h-5zM7 1h5v8H7z" fill="#0b0d10"/></g><path d="M40 46q8-6 5-15" fill="none" stroke="#ffd84a" stroke-width="3"/></svg><div><b>Pralėk arti</b>Juostą keisk paskutinę akimirką, prieš pat varžovą. Gausi „Arti!“ taškų, nitro ir didesnį daugiklį, iki ×8. Avarija daugiklį nubraukia.</div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l14 56H8z" fill="#4a4d52"/><path d="M29 6l-3 52M35 6l3 52" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 6"/><path d="M10 28h15v7H10z" fill="#f1efe8"/><path d="M12 35l4-7h4l-4 7zM19 35l4-7h2v3l-2 4z" fill="#e2301c"/><path d="M40 28h15v7H40z" fill="#f1efe8"/><path d="M42 35l4-7h4l-4 7zM49 35l4-7h2v3l-2 4z" fill="#e2301c"/><g transform="translate(32 48) scale(0.8)"><path d="M-3-13h6l2 10 1 12h-12l1-12z" fill="#e2301c"/><path d="M-10-11h20v3h-20zM-10 9h20v4h-20z" fill="#e2301c"/><path d="M-11-7h4v7h-4zM7-7h4v7H7zM-12 1h5v8h-5zM7 1h5v8H7z" fill="#0b0d10"/></g></svg><div><b>Slalomas</b>Tarp užtvarų visada yra viena laisva juosta. Monetos rodo kelią. Pravažiavęs be klaidų gausi +1&nbsp;500 taškų.</div></li><li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="22" r="12" fill="#ffc93a" stroke="#a87410" stroke-width="2"/><rect x="36" y="22" width="16" height="32" rx="6" fill="#1597d4"/><path d="M36 34h16v7H36z" fill="#fff"/><path d="M41 14h6v8h-6z" fill="#c9ced2"/></svg><div><b>Rink viską</b>Monetos duoda taškų, mėlynas balionas pildo nitro.</div></li></ul><button class="go" id="helpx">Supratau</button></section>
 <main class="sheet" id="menu">
   <h1>Formula Retro II</h1>
   <div class="seg" id="modes" role="group" aria-label="Režimas"><button data-v="A">Game A<small>Ištvermė, 3 gyvybės</small></button><button data-v="B">Game B<small>Lenktynės su laiku</small></button></div>
   <div class="seg" id="diffs" role="group" aria-label="Sudėtingumas"><button data-v="0">Lengvas</button><button data-v="1">Vidutinis</button><button data-v="2">Sunkus</button></div>
   <div class="seg" id="cars" role="group" aria-label="Bolido spalva"></div>
   <p id="rec"></p>
-  <div class="row"><button class="go" id="start" disabled>Kraunama…</button><button class="alt" id="opt">Nustatymai</button></div>
+  <button class="go" id="start" disabled style="flex:none">Kraunama…</button><div class="row"><button class="alt" id="rules" style="flex:1">Kaip žaisti</button><button class="alt" id="opt" style="flex:1">Nustatymai</button></div>
 </main>
 <section class="sheet" id="options" hidden><h2>Nustatymai</h2>
   <label>Garsas<input type="range" id="vol" min="0" max="100"></label>
@@ -82,7 +87,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
   <p>Bakstelėk kairę ar dešinę ekrano pusę – pakeisi juostą. Pralėkęs arti varžovo, pildai nitro ir didini daugiklį.</p>
   <p>Klaviatūra: ← → juosta, tarpas – nitro, P – pauzė, C – kamera.</p>
   <button class="go" id="optx">Gerai</button></section>
-<section class="sheet" id="paused" hidden><h2>Pauzė</h2><button class="go" id="resume">Tęsti</button><button class="alt" id="opt2">Nustatymai</button><button class="alt" id="quit">Baigti ir grįžti į pradžią</button></section>
+<section class="sheet" id="paused" hidden><h2>Pauzė</h2><button class="go" id="resume">Tęsti</button><button class="alt" id="rules2">Kaip žaisti</button><button class="alt" id="opt2">Nustatymai</button><button class="alt" id="quit">Baigti ir grįžti į pradžią</button></section>
 <section class="sheet" id="over" hidden><h2 id="ot"></h2><div id="big"></div><dl id="res"></dl><p id="orec"></p><div class="row"><button class="go" id="again">Dar kartą</button><button class="alt" id="home">Pradžia</button></div></section>
 <script type="module">
 const THREE_URL='./three.module.min.js';
@@ -298,7 +303,7 @@ function tone(f,d,o={}){if(!AC)return;const t=AC.currentTime+(o.at||0),s=AC.crea
 function burst(d,f,v,to){if(!AC)return;const t=AC.currentTime,n=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();n.buffer=A.nb;n.loop=true;b.type='lowpass';b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(to||f/6,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(b).connect(g).connect(A.m);n.start(t);n.stop(t+d)}
 
 // ---------- Būsena ----------
-const KEY='formula-retro-2',P={mode:'A',diff:1,car:0,vol:60,ctl:'tap',cam:0,qual:'auto',rec:{}};
+const KEY='formula-retro-2',P={mode:'A',diff:1,car:0,vol:60,ctl:'tap',cam:0,qual:'auto',rec:{},tips:{},seen:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')for(const k in P)if(typeof s[k]===typeof P[k]&&s[k]!==null)P[k]=s[k]}catch{}
 P.car=clamp(P.car|0,0,LIV.length-1);P.diff=clamp(P.diff|0,0,2);P.cam=clamp(P.cam|0,0,2);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
@@ -321,6 +326,16 @@ function spawn(o,l,z,rel){if(!o)return;o.on=true;o.visible=true;o.lane=l;o.x=lan
 let msgT=0;function msg(t,s='',d=1.3){const m=$('msg');m.textContent=t;if(s){const e=document.createElement('small');e.textContent=s;m.append(e)}m.classList.add('on');msgT=d}
 function move(d){if(S.st!=='run')return;const n=clamp(S.lane+d,0,2);const el=$(d<0?'al':'ar');el.classList.add('on');setTimeout(()=>el.classList.remove('on'),130);if(n===S.lane)return;S.lane=n;S.lastMove=T;burst(.12,1800,.05)}
 function nitro(){if(S.st!=='run'||S.nosOn>0||S.nos<30)return;S.nosOn=1;msg('Nitro!','Dvigubi taškai',.8);burst(1.2,3000,.3,400);tone(180,.7,{to:620,type:'sawtooth',v:.09})}
+let tipT=0,slow=0;function tip(k,t,s,sl=0){if(P.tips[k]||tipT>0&&!sl)return;P.tips[k]=1;save();const e=$('tip');e.innerHTML=`<b>${t}</b>${s}`;e.classList.add('on');tipT=sl?4:5;slow=sl}
+function tips(){if(S.dist<70)return;tip('go','Keisk juostą','Bakstelėk kairę arba dešinę ekrano pusę.');
+  if(rivals.some(r=>r.on&&!r.pass&&r.lane===S.lane&&r.position.z>-62&&r.position.z<-14))tip('car','Varžovas priekyje','Persirikiuok į laisvą juostą.',1.3);
+  if(barriers.some(b=>b.on&&b.position.z>-125))tip('sl','Slalomas','Viena juosta visada laisva. Monetos rodo kurią.',1.3);
+  if(S.passed>5&&S.near<1)tip('near','Lenk arti','Juostą keisk paskutinę akimirką: gausi daugiau taškų ir nitro.');
+  if(S.passed>9&&S.nos>=30&&!S.nosOn)tip('nos','Nitro paruoštas','Spausk NITRO apačioje, kai priekyje laisva.');
+  if(S.combo>2)tip('combo',`Daugiklis ×${S.combo}`,'Tiek kartų daugiau taškų. Avarija jį nubraukia.');
+  if(P.mode==='B'&&S.next-S.dist<350)tip('gate','Kontrolinis punktas','Pravažiavęs gausi papildomo laiko.');
+  if(fixP.some(o=>o.on&&o.position.z>-130))tip('fix','Žalias kryžius','Paimk: grąžins vieną gyvybę.');
+  if(nosP.some(o=>o.on&&o.position.z>-130))tip('can','Mėlynas balionas','Paimk: papildys nitro.')}
 function crash(o,st){if(S.inv>0)return;S.hits++;S.combo=1;S.ct=0;S.nosOn=0;S.clean=false;S.inv=2.1;S.v*=.42;S.shake=1;S.spin=o.position.x>S.x?1:-1;navigator.vibrate?.(120);burst(.7,1600,.7);tone(120,.4,{to:40,type:'square',v:.25});$('flash').style.opacity=.45;
   for(let i=0;i<22;i++)puff(S.x+rnd(-.8,.8),rnd(.3,.9),-2+rnd(-.5,.5),{t:rnd(.25,.7),vx:rnd(-7,7),vy:rnd(1,6),vz:rnd(2,16),s0:.16,s1:.03,op:1,c:'#ffb347',add:1,g:9});for(let i=0;i<8;i++)puff(S.x+rnd(-1,1),.5,-1.5,{t:1.1,vx:rnd(-2,2),vy:1.4,vz:rnd(4,12),s0:1,s1:4,op:.4,c:'#8d8d8d'});
   o.kick=S.spin*rnd(7,10);o.pass=true;
@@ -336,7 +351,7 @@ function world(dt){ // trasa, posūkiai, eismas
   for(const[t,p]of scroll)t.offset.y=(S.dist/p)%1;
   for(const c of chunks){c.position.z+=d;if(c.position.z>CH+20){c.position.z-=CH*chunks.length;fill(c,S.st==='menu'?1:Math.floor((S.dist+420)/STAGE)%4)}}
   sky.material.uniforms.t.value=T*.004;return d}
-function step(dt){T+=dt;
+function step(dt){T+=dt;tipT-=dt;if(tipT<=0)$('tip').classList.remove('on');if(S.st==='run')tips();
   if(S.st==='menu'){world(dt);hero.position.set(0,0,0);hero.b.rotation.set(0,0,0);hero.visible=true;return}
   if(S.st==='over'){S.v*=Math.exp(-dt*1.6);S.endT-=dt;if(S.endT<=0&&S.endT>-9){S.endT=-10;show('over')}}
   if(S.st!=='run'&&S.st!=='over')return;
@@ -388,7 +403,7 @@ function step(dt){T+=dt;
 let W=1,H=1,PR=1,fov=60;const cam=new THREE.Vector3(0,3,8),look=new THREE.Vector3();
 function place(dt,snap){const port=H>W,ease=snap?1:1-Math.exp(-dt*7);
   if(S.st==='menu'){const a=calm?.62:.62+Math.sin(T*.22)*.42;cam.set(Math.sin(a)*(port?8.8:7),1.5+Math.sin(T*.17)*.3,-Math.cos(a)*(port?8.8:7));camera.position.copy(cam);camera.fov=port?52:40;camera.lookAt(0,.5,0);
-    const m=$('menu'),r=(m.hidden?$('options'):m).getBoundingClientRect();if(port&&W<700)camera.setViewOffset(W,H,0,Math.round(r.height/2),W,H);else camera.setViewOffset(W,H,-Math.round(r.width/2),0,W,H);return}
+    const r=(['help','options','menu'].map($).find(e=>!e.hidden)||$('menu')).getBoundingClientRect();if(port&&W<700)camera.setViewOffset(W,H,0,Math.round(r.height/2),W,H);else camera.setViewOffset(W,H,-Math.round(r.width/2),0,W,H);return}
   camera.clearViewOffset();const v=clamp((S.v-30)/60,0,1.3),[y,z,ly]=P.cam===2?[.98,-.2,.7]:P.cam===1?(port?[6.6,12.5,.6]:[5,10.5,.6]):(port?[4.3,9.6,.9]:[2.75,7.4,1]);
   const f=(port?66:54)+v*7+(S.nosOn?8:0);fov=lerp(fov,f,snap?1:1-Math.exp(-dt*3));camera.fov=fov;
   const follow=P.cam===2?1:port?.82:.68;cam.x=lerp(cam.x,S.x*follow,ease);cam.y=lerp(cam.y,y,ease);cam.z=lerp(cam.z,z,ease);const k=calm?0:S.shake*.35+(S.nosOn?.025:0);
@@ -403,11 +418,11 @@ function size(){W=innerWidth;H=innerHeight;renderer.setPixelRatio(PR);renderer.s
 function quality(){qPrev=0;qOff=false;const d=devicePixelRatio||1;PR=P.qual==='low'?Math.min(d,1):P.qual==='high'?Math.min(d,2.5):Math.min(d,2);const sh=P.qual!=='low';if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}size()}
 let last=0,fA=0,fN=0,qPrev=0,qPR=1,qOff=false;
 function draw(dt,snap){place(dt,snap);sky.position.copy(camera.position);camera.updateProjectionMatrix();renderer.render(scene,camera)}
-function frame(now){requestAnimationFrame(frame);if(window.__hold)return;const raw=(now-last)/1000;last=now;const dt=clamp(raw,0,.05);if(S.st==='pause')return;step(dt);if(S.st==='run')hud();engine();draw(dt);
+function frame(now){requestAnimationFrame(frame);if(window.__hold)return;const raw=(now-last)/1000;last=now;const dt=clamp(raw,0,.05);if(S.st==='pause')return;slow=Math.max(0,slow-dt);step(slow>0?dt*.35:dt);if(S.st==='run')hud();engine();draw(dt);
   if(P.qual==='auto'&&raw<.25&&!qOff){fA+=raw;if(++fN===60){const a=fA/fN;if(qPrev&&a>qPrev*.9){PR=qPR;qOff=true;size()}else if(a>1/26&&PR>1){qPrev=a;qPR=PR;PR=Math.max(1,PR*.8);size()}else qPrev=0;fA=fN=0}}}
 
 // ---------- Sąsaja ----------
-const SH=['menu','options','paused','over'];let backTo='menu';
+const SH=['help','menu','options','paused','over'];let backTo='menu';
 function show(n){SH.forEach(i=>$(i).hidden=i!==n);if(n)$(n).querySelector('.go').focus({preventScroll:true});if(n==='menu')recs()}
 function recs(){const r=P.rec[recKey()];$('rec').textContent=r?`Rekordas – ${fmt(r)}`:'Rekordo dar nėra'}
 function seg(id,key,num,fn){const e=$(id),u=()=>e.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(P[key])));e.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;P[key]=num?+b.dataset.v:b.dataset.v;u();save();fn?.()});u();return u}
@@ -415,17 +430,18 @@ $('cars').innerHTML=LIV.map((l,i)=>`<button data-v="${i}" aria-label="${l.n}" st
 const dress=()=>{hero.paint.material.map.dispose();hero.paint.material.map=livery(LIV[P.car],'2')};
 seg('modes','mode',0,recs);seg('diffs','diff',1,recs);seg('cars','car',1,dress);seg('ctl','ctl');const camU=seg('cam','cam',1);seg('qual','qual',0,quality);
 $('vol').value=P.vol;$('vol').oninput=()=>{P.vol=+$('vol').value;vol();save()};
-function start(){audio();reset('run');place(0,true);hudLives();show(null);$('hud').hidden=false;msg('Pasiruošk','',1.2);[0,.45,.9].forEach((t,i)=>tone(i<2?440:880,.2,{at:t,v:.16}));document.activeElement?.blur()}
+function start(){tipT=0;slow=0;$('tip').classList.remove('on');audio();reset('run');place(0,true);hudLives();show(null);$('hud').hidden=false;msg('Pasiruošk','',1.2);[0,.45,.9].forEach((t,i)=>tone(i<2?440:880,.2,{at:t,v:.16}));document.activeElement?.blur()}
 function pause(){if(S.st!=='run')return;S.st='pause';engine();$('hud').hidden=true;show('paused')}
 function resume(){S.st='run';S.inv=Math.max(S.inv,.6);audio();show(null);$('hud').hidden=false;document.activeElement?.blur()}
 function home(){reset('menu');$('hud').hidden=true;show('menu')}
 const opts=b=>()=>{backTo=b;show('options')};
-$('start').onclick=$('again').onclick=start;$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=home;$('opt').onclick=opts('menu');$('opt2').onclick=opts('paused');$('optx').onclick=()=>show(backTo);
+let afterHelp=null;function rules(back,go){backTo=back;afterHelp=go;$('helpx').textContent=go?'Supratau, važiuojam':'Supratau';P.seen=1;save();show('help');$('help').scrollTop=0}$('helpx').onclick=()=>{if(afterHelp){const f=afterHelp;afterHelp=null;f()}else show(backTo)};$('rules').onclick=()=>rules('menu');$('rules2').onclick=()=>rules('paused');
+$('start').onclick=()=>P.seen?start():rules('menu',start);$('again').onclick=start;$('pause').onclick=pause;$('resume').onclick=resume;$('quit').onclick=$('home').onclick=home;$('opt').onclick=opts('menu');$('opt2').onclick=opts('paused');$('optx').onclick=()=>show(backTo);
 $('nos').addEventListener('pointerdown',e=>{e.preventDefault();nitro()});
 let sw=null;canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(P.ctl==='tap')move(e.clientX<W/2?-1:1);else sw={x:e.clientX,y:e.clientY,id:e.pointerId}});
 canvas.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>34){move(Math.sign(dx));sw.x=e.clientX;sw.y=e.clientY}else if(dy<-60){nitro();sw.y=e.clientY}});
 for(const t of['pointerup','pointercancel'])canvas.addEventListener(t,()=>sw=null);
-addEventListener('keydown',e=>{if(e.repeat){if(S.st==='run')e.preventDefault();return}const k=e.key.toLowerCase();if(S.st==='run'){const f={arrowleft:()=>move(-1),a:()=>move(-1),arrowright:()=>move(1),d:()=>move(1),' ':nitro,arrowup:nitro,w:nitro,p:pause,escape:pause,c:()=>{P.cam=(P.cam+1)%3;camU();save()}}[k];if(f){e.preventDefault();f()}}else if(S.st==='pause'&&(k==='p'||k==='escape')){e.preventDefault();$('options').hidden?resume():show(backTo)}});
+addEventListener('keydown',e=>{if(e.repeat){if(S.st==='run')e.preventDefault();return}const k=e.key.toLowerCase();if(S.st==='run'){const f={arrowleft:()=>move(-1),a:()=>move(-1),arrowright:()=>move(1),d:()=>move(1),' ':nitro,arrowup:nitro,w:nitro,p:pause,escape:pause,c:()=>{P.cam=(P.cam+1)%3;camU();save()}}[k];if(f){e.preventDefault();f()}}else if(S.st==='pause'&&(k==='p'||k==='escape')){e.preventDefault();$('paused').hidden?show(backTo):resume()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();AC?.suspend?.()}else if(AC)AC.resume()});addEventListener('resize',size);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause()});
 await Promise.race([document.fonts?.load('800 60px "Saira Condensed"'),new Promise(r=>setTimeout(r,1500))]);
